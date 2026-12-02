@@ -414,9 +414,11 @@ Using the `pull_request_target` event trigger involves several peculiarities rel
 
 Starting December 2, 2026, GitHub's default Actions policy blocks `pull_request_target` workflows in affected public repositories. Workflows commonly trigger Labeler on `pull_request_target` to apply labels to pull requests from forks.
 
-If your workflow is affected, configure an applicable workflow execution policy under **Settings > Actions > Policies** to allow the event. Scope the policy to your Labeler workflow file (for example, `.github/workflows/labeler.yml`). Event rules are an allowlist, so a policy that targets all workflows blocks every event it does not list in other workflows. The policy's `workflow_path` setting scopes it to a workflow file; omitting it targets all workflows. Check **Policy insights** to confirm the Labeler workflow is no longer reported as blocked. Account for the actors who need to trigger labeling for your pull requests. For details, see GitHub's documentation on [securely using `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target), [governing workflow execution](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution), and [Actions policy REST API](https://docs.github.com/en/rest/actions/policies).
+If your workflow is affected, create or update an applicable Actions event policy under **Settings > Actions > Policies** that explicitly allows `pull_request_target`. Under **Target workflows**, use **Include by pattern** to target your Labeler workflow file, such as `.github/workflows/labeler.yml`. Event rules are allowlists and apply to every workflow matched by the policy, so include any other events those workflows need. Review **Policy insights** for blocked runs and verify the workflow runs as expected.
 
-Only allow `pull_request_target` when necessary. Do not check out or execute code from an untrusted pull request in a workflow with this event.
+Only allow `pull_request_target` when necessary. Do not check out, build, or run untrusted pull request code with access to secrets or a privileged token.
+
+For details, see GitHub's documentation on [securely using `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target), [governing workflow execution](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution), and the [Actions policy REST API](https://docs.github.com/en/rest/actions/policies).
 
 ### Initial set up of the labeler action
 
