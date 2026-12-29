@@ -333,6 +333,9 @@ jobs:
 
 **Note:** in normal usage the `pr-number` input is not required as the action will detect the PR number from the workflow context.
 
+Branch-based rules are evaluated against each pull request's fetched head and
+base branches, regardless of the workflow trigger.
+
 #### Outputs
 
 Labeler provides the following outputs:
